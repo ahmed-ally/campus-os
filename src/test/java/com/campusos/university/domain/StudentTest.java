@@ -1,4 +1,4 @@
-package com.campusos.university;
+package com.campusos.university.domain;
 
 import com.campusos.university.domain.Student;
 import org.junit.jupiter.api.Test;

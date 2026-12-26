@@ -68,6 +68,7 @@ protected void updateGpa(double gpa){
     else throw new IllegalArgumentException("GPA Should Be between 0 and 4.0"); 
 }
 
+// Helper Functions 
 private boolean isValidEmail(String email) {
     return email != null && email.matches(EMAIL_REGEX);
 }
@@ -75,7 +76,6 @@ private boolean isValidEmail(String email) {
 private boolean isValidGpa(double gpa){
     return (gpa<=4.0 && gpa>=0.0);
 }
-
 
 private boolean isNotNullOrBlank(String string){
   return string != null && !string.isBlank();
