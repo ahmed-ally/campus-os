@@ -1,1 +1,4 @@
-/home/ahmed/projects/CampusOS/src/test/java/com/campusos/university/StudentTest.java
+/home/ahmed/projects/CampusOS/src/test/java/com/campusos/university/domain/DepartmentTest.java
+/home/ahmed/projects/CampusOS/src/test/java/com/campusos/university/domain/ProfessorTest.java
+/home/ahmed/projects/CampusOS/src/test/java/com/campusos/university/domain/StudentTest.java
+/home/ahmed/projects/CampusOS/src/test/java/com/campusos/university/domain/courseTest.java

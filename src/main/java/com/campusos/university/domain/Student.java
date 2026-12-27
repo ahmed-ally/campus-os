@@ -23,12 +23,12 @@ public Student(String id , String fullName , String email , double gpa){
     else throw new IllegalArgumentException("InValid Name");
 
     
-    if(isValidEmail(email)){
-        this.email = email;
-   }
-   else{
-        throw new IllegalArgumentException("InValid Email"); 
-   }
+        if(isValidEmail(email)){
+            this.email = email;
+    }
+    else{
+            throw new IllegalArgumentException("InValid Email"); 
+    }
     if (isValidGpa(gpa)) this.gpa = gpa;
     else throw new IllegalArgumentException("GPA Should Be between 0 and 4.0"); 
 }
