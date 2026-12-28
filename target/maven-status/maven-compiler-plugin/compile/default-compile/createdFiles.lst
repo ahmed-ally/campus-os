@@ -1,0 +1,5 @@
+com/campusos/university/domain/Professor.class
+com/campusos/university/domain/Course.class
+com/campusos/university/domain/Department.class
+com/campusos/university/domain/AcademicTerm.class
+com/campusos/university/domain/Student.class
