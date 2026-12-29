@@ -1,4 +1,7 @@
 package com.campusos.university.domain;
+
+import com.campusos.common.validation.ValidationUtils;
+
 public class Student {
     // Fields
 private String id;
@@ -12,12 +15,12 @@ private static final String EMAIL_REGEX =
 
 // Constructor
 public Student(String id , String fullName , String email , double gpa){
-    if(isNotNullOrBlank(id)){
+    if(ValidationUtils.isNotNullOrBlank(id)){
         this.id = id;
     }
     else throw new IllegalArgumentException("InValid ID");
 
-    if(isNotNullOrBlank(fullName)){
+    if(ValidationUtils.isNotNullOrBlank(fullName)){
         this.fullName = fullName;
     }
     else throw new IllegalArgumentException("InValid Name");
@@ -77,9 +80,7 @@ private boolean isValidGpa(double gpa){
     return (gpa<=4.0 && gpa>=0.0);
 }
 
-private boolean isNotNullOrBlank(String string){
-  return string != null && !string.isBlank();
-}
+
 
 
 // @Override

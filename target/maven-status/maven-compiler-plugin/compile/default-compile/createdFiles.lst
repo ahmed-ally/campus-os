@@ -1,3 +1,6 @@
+com/campusos/common/validation/ValidationUtils.class
+com/campusos/registration/domain/RegistrationStatus.class
+com/campusos/registration/domain/Registration.class
 com/campusos/university/domain/Professor.class
 com/campusos/university/domain/Course.class
 com/campusos/university/domain/Department.class

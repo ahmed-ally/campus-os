@@ -1,6 +1,8 @@
     package com.campusos.university.domain;
 
-    public class Professor {
+import com.campusos.common.validation.ValidationUtils;
+
+public class Professor {
         // Fields
         private String id;
         private String name;
@@ -8,38 +10,30 @@
         private String departmentId;
 
 
-        private static final String EMAIL_REGEX =
-            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        
 
         // Constructors
         public Professor(String id,String name, String email , String departmentId){
-            if(isNotNullOrBlank(id)){
-                this.id=id;
-            }
-            else{
+            if(!ValidationUtils.isNotNullOrBlank(id)){
                 throw new IllegalArgumentException("In Valid ID");
             }
-            if(isNotNullOrBlank(name)){
-                this.name=name;
-            }
-            else{
+            this.id=id;
+
+            if(!ValidationUtils.isNotNullOrBlank(name)){
                 throw new IllegalArgumentException("In Valid Name");
             }
+            this.name=name;
 
 
-            if(isNotNullOrBlank(departmentId)){
-                this.departmentId=departmentId;
-            }
-            else{
+            if(!ValidationUtils.isNotNullOrBlank(departmentId)){
                 throw new IllegalArgumentException("In Valid departmentId");
             }
+            this.departmentId=departmentId;
 
-            if(isValidEmail(email)){
+            if(!ValidationUtils.isValidEmail(email)){
+                throw new IllegalArgumentException("InValid Email"); 
+            }
             this.email = email;
-            }
-            else{
-                    throw new IllegalArgumentException("InValid Email"); 
-            }
         }
 
 
@@ -62,19 +56,13 @@
 
         // Setters
         public void updateEmail(String email){
-            if(isValidEmail(email)){
-                this.email = email;
+            if(!ValidationUtils.isValidEmail(email)){
+                throw new IllegalArgumentException("Invalid Email");
             }
-            else throw new IllegalArgumentException("Invalid Email");
+            this.email = email;
         }
 
-        // Helper Functions
-        private boolean isNotNullOrBlank(String string){
-            return string != null && !string.isBlank();
-        }
-        private boolean isValidEmail(String email) {
-            return email != null && email.matches(EMAIL_REGEX);
-        }
+        
 
 
     }

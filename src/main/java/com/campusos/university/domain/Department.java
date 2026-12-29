@@ -1,5 +1,7 @@
 package com.campusos.university.domain;
 
+import com.campusos.common.validation.ValidationUtils;
+
 public class Department {
     // Fields
     private String id;
@@ -9,13 +11,13 @@ public class Department {
 
     // Constructor
     public Department(String id,String name){
-        if(isNotNullOrBlank(id)){
+        if(ValidationUtils.isNotNullOrBlank(id)){
             this.id=id;
         }
         else{
             throw new IllegalArgumentException("In Valid ID");
         }
-        if(isNotNullOrBlank(name)){
+        if(ValidationUtils.isNotNullOrBlank(name)){
             this.name=name;
         }
         else{
@@ -34,8 +36,5 @@ public class Department {
     }
 
 
-    // Helper Functions
-    private boolean isNotNullOrBlank(String string){
-        return string != null && !string.isBlank();
-    }
+    
 }

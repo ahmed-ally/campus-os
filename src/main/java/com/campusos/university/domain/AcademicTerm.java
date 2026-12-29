@@ -1,6 +1,8 @@
 package com.campusos.university.domain;
 import java.time.LocalDate;
 
+import com.campusos.common.validation.ValidationUtils;
+
 
 public class AcademicTerm {
     // Fields
@@ -13,30 +15,26 @@ public class AcademicTerm {
 
     // Constructor
     public AcademicTerm(String id, String name, LocalDate startDate, LocalDate endDate){
-        if(isNotNullOrBlank(id)){
-                this.id=id;
-            }
-            else{
-                throw new IllegalArgumentException("In Valid ID");
-            }
-            if(isNotNullOrBlank(name)){
-                this.name=name;
-            }
-            else{
+        if(!ValidationUtils.isNotNullOrBlank(id)){
+            throw new IllegalArgumentException("In Valid ID");
+        }
+        this.id=id;
+            
+            if(!ValidationUtils.isNotNullOrBlank(name)){
                 throw new IllegalArgumentException("In Valid Name");
             }
-            if(startDate!=null){
-                this.startDate=startDate;
-            }
-            else{
+            this.name=name;
+
+            if(startDate==null){
                 throw new IllegalArgumentException("Invalid Date");
             }
-            if(endDate!=null&&!endDate.isBefore(startDate)){
-                this.endDate=endDate;
-            }
-            else{
+            this.startDate=startDate;
+        
+            if(endDate==null || endDate.isBefore(startDate)){
                 throw new IllegalArgumentException("Invalid Date");
             }
+            this.endDate=endDate;
+            
     }
 
     // Getters
@@ -52,14 +50,4 @@ public class AcademicTerm {
     public LocalDate getEndDate(){
         return this.endDate;
     }
-
-
-    //Helper Functions
-    private boolean isNotNullOrBlank(String string){
-        return string != null && !string.isBlank();
-}
-
-
-
-
 }
