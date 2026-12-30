@@ -11,20 +11,16 @@ public class Department {
 
     // Constructor
     public Department(String id,String name){
-        if(ValidationUtils.isNotNullOrBlank(id)){
-            this.id=id;
-        }
-        else{
+        if(!ValidationUtils.isNotNullOrBlank(id)){
             throw new IllegalArgumentException("In Valid ID");
         }
-        if(ValidationUtils.isNotNullOrBlank(name)){
-            this.name=name;
-        }
-        else{
+        this.id=id;
+        
+        
+        if(!ValidationUtils.isNotNullOrBlank(name)){
             throw new IllegalArgumentException("In Valid Name");
         }
-
-        
+        this.name=name;
     }
 
     // Getters
